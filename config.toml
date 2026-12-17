@@ -1,0 +1,2 @@
+blacklist_folders = ["build", ".cache", ".git", "pkg"]
+whitelist_files = [".hpp", ".cpp", ".txt"]

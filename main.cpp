@@ -1,8 +1,49 @@
+#include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <string>
+#include <string_view>
+#include <unordered_set>
+
+#include <toml++/toml.hpp>
 
 #include "Scanner.hpp"
+
+struct AppConfig
+{
+    std::unordered_set<std::string> blacklist_folders;
+    std::unordered_set<std::string> whitelist_files;
+};
+
+std::unordered_set<std::string> 
+    extract_set(const toml::table& tbl, std::string_view key)
+{
+    std::unordered_set<std::string> result;
+    if (auto* arr = tbl[key].as_array())
+        for (auto&& elem : *arr)
+            if (auto val = elem.value<std::string>())
+                result.insert(*val);
+    return result;
+}
+
+std::optional<AppConfig> 
+    parse_config(const std::filesystem::path& config_path)
+{
+    try 
+    {
+        toml::table tbl = toml::parse_file(config_path.string());
+
+        AppConfig cfg;
+        cfg.blacklist_folders = extract_set(tbl, "blacklist_folders");
+        cfg.whitelist_files   = extract_set(tbl, "whitelist_files");
+
+        return cfg;
+    } catch (const toml::parse_error& err) {
+        std::cerr << "TOML parsing error: " << err << '\n';
+        return std::nullopt;
+    }
+}
 
 int main (int argc, char *argv[]) 
 {
@@ -32,22 +73,16 @@ int main (int argc, char *argv[])
 
     std::cout << "Current path: " << path << '\n' << '\n';
 
-    std::unordered_set<std::string> blacklist_folders = {
-        "build",
-        ".cache",
-        ".git",
-        "pkg"
-    };
+    std::filesystem::path config_path = 
+        std::filesystem::current_path() / "config.toml";
 
-    std::unordered_set<std::string> whitelist_files = {
-        ".hpp",
-        ".cpp",
-        ".txt"
-    };
+    auto config = parse_config(config_path);
+    if (!config.has_value())
+        return 1;
 
     engine::Scanner scanner;
-    scanner.set_blacklist(blacklist_folders);
-    scanner.set_whitelist(whitelist_files);
+    scanner.set_blacklist(std::move(config->blacklist_folders));
+    scanner.set_whitelist(std::move(config->whitelist_files));
 
     std::vector<std::filesystem::path> paths = scanner.scan_directory(path);
 
