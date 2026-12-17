@@ -1,7 +1,6 @@
 #include "Scanner.hpp"
 
 #include <filesystem>
-#include <iostream>
 
 namespace engine
 {
