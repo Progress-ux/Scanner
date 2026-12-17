@@ -31,7 +31,9 @@ namespace engine
             if (!whitelist_files.contains(entry->path().extension().string()))
                 continue;
 
-            std::cout << entry->path() << '\n';
+            if (entry->path().filename().string() == "result.txt")
+                continue;
+
             paths.push_back(entry->path());
         }
 
