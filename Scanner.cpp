@@ -5,7 +5,7 @@
 
 namespace engine
 {
-    std::vector<std::filesystem::path> Scanner::recursive_scaner_directory(const std::filesystem::path& path)
+    std::vector<std::filesystem::path> Scanner::scan_directory(const std::filesystem::path& path)
     {
         std::vector<std::filesystem::path> paths;
 

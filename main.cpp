@@ -49,7 +49,7 @@ int main (int argc, char *argv[])
     scanner.set_blacklist(blacklist_folders);
     scanner.set_whitelist(whitelist_files);
 
-    std::vector<std::filesystem::path> paths = scanner.recursive_scaner_directory(path);
+    std::vector<std::filesystem::path> paths = scanner.scan_directory(path);
 
     std::ofstream out {std::filesystem::current_path() / "result.txt"};
 
