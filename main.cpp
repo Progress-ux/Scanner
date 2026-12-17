@@ -1,54 +1,11 @@
-#include <algorithm>
+#include "Scanner.hpp"
 #include <exception>
 #include <fstream>
 #include <iostream>
 #include <filesystem>
 #include <string>
+#include <unordered_set>
 #include <vector>
-
-std::vector<std::filesystem::path> scan_directory(
-    const std::filesystem::path& path,
-    const std::vector<std::string>& whitelist,
-    const std::vector<std::string>& blacklist_folder,
-    std::vector<std::filesystem::path>& paths
-)
-{
-    for (const auto& entry : std::filesystem::directory_iterator(path))
-    {
-        try
-        {
-            if (entry.is_directory())
-            {
-                bool in_blacklist = false;
-                for (const auto& folder : blacklist_folder)
-                {
-                    if (entry.path().filename() == folder)
-                    {
-                        in_blacklist = true;
-                        break;
-                    }
-                }
-                if (in_blacklist)
-                    continue;
-
-                scan_directory(entry.path(), whitelist, blacklist_folder, paths);
-            } else if (entry.is_regular_file())
-            {
-                const auto extension = entry.path().extension().string();
-
-                if (std::find(whitelist.begin(), whitelist.end(), extension)
-                        != whitelist.end())
-                {
-                    paths.push_back(entry.path());
-                }
-            }
-        } catch (const std::filesystem::filesystem_error& e) {
-            std::cerr << "Error: " << e.what() << '\n' << '\n';
-            continue;
-        }
-    }
-    return paths;
-}
 
 int main (int argc, char *argv[]) 
 {
@@ -66,19 +23,24 @@ int main (int argc, char *argv[])
 
     std::cout << "Current path: " << path << '\n' << '\n';
 
-    std::vector<std::string> whitelist = {
-        ".hpp",
-        ".cpp"
-    };
-
-    std::vector<std::string> blacklist_folder = {
+    std::unordered_set<std::string> blacklist_folders = {
         "build",
         ".cache",
-        ".git"
+        ".git",
+        "pkg"
     };
 
-    std::vector<std::filesystem::path> paths;
-    scan_directory(path, whitelist, blacklist_folder, paths);
+    std::unordered_set<std::string> whitelist_files = {
+        ".hpp",
+        ".cpp",
+        ".txt"
+    };
+
+    engine::Scanner scanner;
+    scanner.set_blacklist(blacklist_folders);
+    scanner.set_whitelist(whitelist_files);
+
+    std::vector<std::filesystem::path> paths = scanner.recursive_scaner_directory(path);
 
     std::ofstream file_result {std::filesystem::current_path() / "result.txt"};
 
