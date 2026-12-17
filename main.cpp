@@ -1,11 +1,8 @@
-#include "Scanner.hpp"
-#include <exception>
 #include <fstream>
 #include <iostream>
-#include <filesystem>
 #include <string>
-#include <unordered_set>
-#include <vector>
+
+#include "Scanner.hpp"
 
 int main (int argc, char *argv[]) 
 {
@@ -20,6 +17,18 @@ int main (int argc, char *argv[])
         path = argv[1];
     else 
         path = std::filesystem::current_path();
+
+    if (!std::filesystem::exists(path))
+    {
+        std::cerr << "This path does not exists\n";
+        return 1;
+    }
+
+    if (!std::filesystem::is_directory(path))
+    {
+        std::cerr << "Specify the path to the folder\n";
+        return 1;
+    }
 
     std::cout << "Current path: " << path << '\n' << '\n';
 
@@ -42,9 +51,9 @@ int main (int argc, char *argv[])
 
     std::vector<std::filesystem::path> paths = scanner.recursive_scaner_directory(path);
 
-    std::ofstream file_result {std::filesystem::current_path() / "result.txt"};
+    std::ofstream out {std::filesystem::current_path() / "result.txt"};
 
-    if (!file_result)
+    if (!out)
     {
         std::cerr << "Cannot open file: " << std::filesystem::current_path() / "result.txt";
         return 1;
@@ -52,19 +61,20 @@ int main (int argc, char *argv[])
 
     for (const auto& entry : paths)
     {
-        try
+        out << entry << '\n' << '\n';
+        std::ifstream read_file(entry);
+
+        if (!read_file)
         {
-            file_result << entry << '\n' << '\n';
-            std::ifstream read_file(entry);
-             
-            std::string line;
-            while (std::getline(read_file, line))
-            {
-                file_result << line << '\n';
-            }
-            file_result << "\n-------------------\n";
-        } catch (const std::exception& e) {
-            file_result << "\nError to open file: " << entry << '\n';
+            std::cerr << "Cannot open file: " << entry << '\n';
+            continue;
         }
+         
+        std::string line;
+        while (std::getline(read_file, line))
+        {
+            out << line << '\n';
+        }
+        out << "\n-------------------\n";
     }
 }
