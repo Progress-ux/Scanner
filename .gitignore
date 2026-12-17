@@ -68,3 +68,5 @@ Testing/
 .cache/
 build/
 result.txt
+
+*.toml
