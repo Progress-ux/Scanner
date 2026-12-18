@@ -1,0 +1,35 @@
+#include "ResultWriter.hpp"
+
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+#include <string>
+
+namespace engine
+{
+    void ResultWriter::write(
+        const std::filesystem::path& out_path, 
+        const std::vector<std::filesystem::path>& paths
+    )
+    {
+        if (std::filesystem::is_directory(out_path))
+            throw std::runtime_error("The outgoing file cannot be a directory");
+
+        std::ofstream out {out_path};
+        if (!out)
+            throw std::runtime_error("Cannot open out file!");
+
+        std::string line;
+        for (const auto& path : paths)
+        {
+            std::ifstream read_file {path};
+            if (!read_file)
+                continue;
+
+            out << path << '\n';
+            while (std::getline(read_file, line))
+                out << line << '\n';
+            out << "-------------------\n\n";
+        }
+    }
+}
