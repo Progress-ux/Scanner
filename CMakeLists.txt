@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(scanner
-    VERSION 0.1.0
+    VERSION 0.1.3
     DESCRIPTION "Cross platform scanner"
     LANGUAGES CXX
 )
