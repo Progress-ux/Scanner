@@ -26,6 +26,7 @@ FetchContent_MakeAvailable(tomlplusplus)
 add_executable(${PROJECT_NAME} 
     main.cpp
     Scanner.cpp
+    ConfigReader.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} tomlplusplus::tomlplusplus)
