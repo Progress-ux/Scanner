@@ -1,13 +1,15 @@
 #pragma once
 
-#include <string>
-#include <unordered_set>
+#include "Scanner.hpp"
+#include <filesystem>
 
 namespace config
 {
     struct AppConfig
     {
-        std::unordered_set<std::string> blacklist_folders;
-        std::unordered_set<std::string> whitelist_files;
+        engine::Scanner scanner;
+
+        std::filesystem::path input_path;
+        std::filesystem::path output_path;
     };
 }
