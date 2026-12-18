@@ -1,6 +1,5 @@
-
 #include "ConfigReader.hpp"
-#include "AppConfig.hpp"
+#include "ScanConfig.hpp"
 #include <filesystem>
 #include <stdexcept>
 
@@ -10,7 +9,7 @@ namespace config
         : config_path(std::filesystem::current_path() / "config.toml")
     {}
 
-    AppConfig ConfigReader::load()
+    ScanConfig ConfigReader::load()
     {
         if (!std::filesystem::exists(config_path))
             throw std::runtime_error("Config file not found!");
@@ -19,7 +18,7 @@ namespace config
         {
             toml::table tbl = toml::parse_file(config_path.string());
 
-            AppConfig cfg;
+            ScanConfig cfg;
             cfg.blacklist_folders = extract_set(tbl, "blacklist_folders");
             cfg.whitelist_files   = extract_set(tbl, "whitelist_files");
 

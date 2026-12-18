@@ -3,7 +3,7 @@
 #include <filesystem>
 #include <toml++/toml.hpp>
 
-#include "AppConfig.hpp"
+#include "ScanConfig.hpp"
 
 namespace config
 {
@@ -18,7 +18,7 @@ namespace config
          */
         ConfigReader();
 
-        AppConfig load();
+        ScanConfig load();
 
     private:
         std::filesystem::path config_path;
