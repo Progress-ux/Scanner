@@ -20,6 +20,7 @@ namespace engine
             throw std::runtime_error("Cannot open out file!");
 
         std::string line;
+        //! TODO: Check the file for reading and provide feedback in case of an error
         for (const auto& path : paths)
         {
             std::ifstream read_file {path};
