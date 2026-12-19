@@ -7,6 +7,11 @@
 
 namespace
 {
+    /**
+     * Cross-platform retrieval of the home directory path
+     *
+     * @return path to home directory
+     */
     static std::filesystem::path get_home_dir()
     {
     #ifdef _WIN32
@@ -29,7 +34,7 @@ namespace
 namespace config
 {
     ConfigReader::ConfigReader() 
-        : config_path(get_home_dir() / ".config" / "config.toml")
+        : config_path(get_home_dir() / ".config" / "scanner" / "config.toml")
     {}
 
     ScanConfig ConfigReader::load()
