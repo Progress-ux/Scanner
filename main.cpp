@@ -14,7 +14,8 @@
 int main (int argc, char *argv[]) 
 {
     std::filesystem::path path;
-    
+
+    //! TODO: Create an argument parser
     if (argc > 2)
     {
         std::cerr << "Usage: scanner <path> || scanner (current path)";
@@ -39,6 +40,7 @@ int main (int argc, char *argv[])
 
     std::cout << "Current path: " << path << '\n' << '\n';
 
+    //! TODO: Make a single entry point and unload the main function
     config::AppConfig appCfg;
     appCfg.input_path = path;
     appCfg.output_path = std::filesystem::current_path() / "result.txt";
