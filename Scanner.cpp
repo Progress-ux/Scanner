@@ -31,6 +31,7 @@ namespace engine
             if (!cfg.whitelist_files.contains(entry->path().extension().string()))
                 continue;
 
+            //! TODO: Remove the saved endpoint file name and replace it with a variable from the config
             if (entry->path().filename().string() == "result.txt")
                 continue;
 
