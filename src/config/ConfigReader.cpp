@@ -39,7 +39,15 @@ namespace config
 
     ScanConfig ConfigReader::load()
     {
-        if (!std::filesystem::exists(config_path))
+        std::error_code ec;
+        const bool exists = std::filesystem::exists(config_path, ec);
+
+        if (ec)
+            throw std::runtime_error(
+                "Cannot access path '" + config_path.string() + "': " + ec.message()
+            );
+
+        if (!exists)
             throw std::runtime_error(
                 "Configuration file not found at this path: " +
                 config_path.string()
@@ -63,14 +71,25 @@ namespace config
     }
 
 
-    std::unordered_set<std::string> 
+    std::unordered_set<std::string>
         ConfigReader::extract_set(const toml::table& tbl, std::string_view key)
     {
         std::unordered_set<std::string> result;
+
+        //! TODO: Distinguish "key missing" from "key present but empty array"
+        //!       by returning std::optional<std::unordered_set<std::string>>
         if (auto* arr = tbl[key].as_array())
+        {
+            //! TODO: Reserve capacity from arr->size() to avoid rehashing
             for (auto&& elem : *arr)
+            {
+                //! TODO: Report non-string elements instead of silently skipping them
+                //!       (throw ConfigError or log a warning with element index)
                 if (auto val = elem.value<std::string>())
                     result.insert(*val);
+            }
+        }
+
         return result;
     }
 }
