@@ -4,6 +4,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <string>
+#include <system_error>
 
 namespace engine
 {
@@ -12,7 +13,13 @@ namespace engine
         const std::vector<std::filesystem::path>& paths
     )
     {
-        if (std::filesystem::is_directory(out_path))
+        std::error_code ec;
+        const bool is_dir = std::filesystem::is_directory(out_path, ec);
+
+        if (ec)
+            throw std::runtime_error("Cannot check path '" + out_path.string() + "': " + ec.message());
+
+        if (is_dir)
             throw std::runtime_error("The outgoing file cannot be a directory");
 
         std::ofstream out {out_path};
