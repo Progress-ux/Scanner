@@ -43,6 +43,10 @@
 [Bb]uild-*/
 cmake-build-*/
 
+# Visual Studio
+.vs/
+out/
+
 # CMake generated files
 CMakeFiles/
 CMakeCache.txt
@@ -70,3 +74,4 @@ build/
 result.txt
 
 *.toml
+
