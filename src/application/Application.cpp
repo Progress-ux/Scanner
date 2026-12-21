@@ -19,7 +19,8 @@ namespace application
             config::ScanConfig scanCfg;
             scanCfg = reader.load();
 
-            std::vector<std::filesystem::path> paths = scanner.scan_directory(appCfg.input_path, scanCfg);
+            std::vector<std::filesystem::path> paths = 
+                scanner.scan_directory(appCfg.input_path, appCfg.output_path, scanCfg);
 
             writer.write(appCfg.output_path, paths);
         } catch (const std::exception& err) {

@@ -22,7 +22,10 @@ namespace engine
          *
          *  @return Array of paths to scanned files
          */
-        std::vector<std::filesystem::path> 
-            scan_directory(const std::filesystem::path& path, const config::ScanConfig& cfg);
+        std::vector<std::filesystem::path> scan_directory(
+            const std::filesystem::path& path, 
+            const std::filesystem::path& output_path,
+            const config::ScanConfig& cfg
+        );
     };
 }
