@@ -26,18 +26,36 @@ namespace engine
         if (!out)
             throw std::runtime_error("Cannot open out file!");
 
-        std::string line;
-        //! TODO: Check the file for reading and provide feedback in case of an error
         for (const auto& path : paths)
         {
             std::ifstream read_file {path};
             if (!read_file)
+            {
+                out << "Cannot open file: " << path << '\n';
+                out << "-------------------\n\n";
                 continue;
+            }
+
+            std::string line;
 
             out << path << '\n';
             while (std::getline(read_file, line))
                 out << line << '\n';
+
+            if (read_file.bad())
+                out << "I/O error reading file: " << path << '\n';
+
+            else if (read_file.fail() && !read_file.eof())
+                out << "Parse/read error in file: " << path << '\n';
+
             out << "-------------------\n\n";
+
+            out.flush();
+            if (!out)
+                throw std::runtime_error("Error writing output file!");
         }
+        out.close();
+        if (out.fail())
+            throw std::runtime_error("Error closing output file");
     }
 }
