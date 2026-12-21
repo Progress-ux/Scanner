@@ -5,6 +5,8 @@
 #include <filesystem>
 #include <stdexcept>
 
+#include <optional>
+
 namespace
 {
     /**
@@ -58,8 +60,14 @@ namespace config
             toml::table tbl = toml::parse_file(config_path.string());
 
             ScanConfig cfg;
-            cfg.blacklist_folders = extract_set(tbl, "blacklist_folders");
-            cfg.whitelist_files   = extract_set(tbl, "whitelist_files");
+
+            auto blacklist_folders = extract_set(tbl, "blacklist_folders");
+            if (blacklist_folders.has_value())
+                cfg.blacklist_folders = blacklist_folders.value();
+
+            auto whitelist_files = extract_set(tbl, "whitelist_files");
+            if (whitelist_files.has_value())
+                cfg.whitelist_files = whitelist_files.value();
 
             return cfg;
         } catch (const toml::parse_error& err) {
@@ -67,27 +75,36 @@ namespace config
                 std::string("Config parse error: ") 
                     + std::string(err.description())
             );
+        } catch (const std::exception& err) {
+            throw std::runtime_error(
+                std::string("Config parse error: ") 
+                    + std::string(err.what())
+            );
         }
     }
 
 
-    std::unordered_set<std::string>
+    std::optional<std::unordered_set<std::string>>
         ConfigReader::extract_set(const toml::table& tbl, std::string_view key)
     {
-        std::unordered_set<std::string> result;
+        auto node = tbl.get(key);
+        if (!node)
+            return std::nullopt;
 
-        //! TODO: Distinguish "key missing" from "key present but empty array"
-        //!       by returning std::optional<std::unordered_set<std::string>>
-        if (auto* arr = tbl[key].as_array())
+        auto* arr = node->as_array();
+        if (!arr)
+            throw std::runtime_error("Key '" + std::string(key) + "' is not an array");
+
+        std::unordered_set<std::string> result;
+        result.reserve(arr->size());
+
+        for (std::size_t i = 0; i < arr->size(); ++i)
         {
-            //! TODO: Reserve capacity from arr->size() to avoid rehashing
-            for (auto&& elem : *arr)
-            {
-                //! TODO: Report non-string elements instead of silently skipping them
-                //!       (throw ConfigError or log a warning with element index)
-                if (auto val = elem.value<std::string>())
-                    result.insert(*val);
-            }
+            auto val = (*arr)[i].value<std::string>();
+            if (!val)
+                throw std::runtime_error("Key '" + std::string(key) + "': element " +
+                                  std::to_string(i) + " is not a string");
+            result.insert(std::move(*val));
         }
 
         return result;
