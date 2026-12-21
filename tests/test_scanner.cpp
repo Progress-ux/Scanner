@@ -13,10 +13,12 @@ namespace
     struct TempDir
     {
         fs::path path;
+        fs::path result_path;
 
         TempDir()
         {
             path = fs::temp_directory_path() / "scanner_test_tmp";
+            result_path = path / "result.txt";
             fs::remove_all(path);
             fs::create_directories(path);
         }
@@ -50,7 +52,7 @@ TEST_CASE("Scanner: finds files by whitelist extensions", "[scanner]")
     cfg.whitelist_files = { ".cpp", ".hpp" };
 
     engine::Scanner scanner;
-    const auto paths = scanner.scan_directory(tmp.path, cfg);
+    const auto paths = scanner.scan_directory(tmp.path, tmp.result_path, cfg);
 
     REQUIRE(paths.size() == 2);
 
@@ -78,7 +80,7 @@ TEST_CASE("Scanner: skips directories from the blacklist", "[scanner]")
     cfg.blacklist_folders = { "skip_me" };
 
     engine::Scanner scanner;
-    const auto paths = scanner.scan_directory(tmp.path, cfg);
+    const auto paths = scanner.scan_directory(tmp.path, tmp.result_path, cfg);
 
     REQUIRE(paths.size() == 1);
     REQUIRE(paths.front().filename() == "keep.cpp");
@@ -95,7 +97,7 @@ TEST_CASE("Scanner: skipping result.txt", "[scanner]")
     cfg.whitelist_files = { ".txt", ".cpp" };
 
     engine::Scanner scanner;
-    const auto paths = scanner.scan_directory(tmp.path, cfg);
+    const auto paths = scanner.scan_directory(tmp.path, tmp.result_path, cfg);
 
     REQUIRE(paths.size() == 1);
     REQUIRE(paths.front().filename() == "keep.cpp");
@@ -110,7 +112,7 @@ TEST_CASE("Scanner: empty whitelist - empty result")
     touch(tmp.path / "text.txt");
 
     engine::Scanner scanner;
-    const auto paths = scanner.scan_directory(tmp.path, config::ScanConfig());
+    const auto paths = scanner.scan_directory(tmp.path, tmp.result_path, config::ScanConfig());
 
     REQUIRE(paths.empty());
 }
