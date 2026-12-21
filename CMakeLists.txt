@@ -23,6 +23,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME} PRIVATE
     scanner_engine
     scanner_config
+    scanner_parser
+    scanner_application
     scanner_warnings
 )
 
