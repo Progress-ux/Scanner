@@ -7,6 +7,10 @@
 
 #include "ScanConfig.hpp"
 
+#include <optional>
+#include <unordered_set>
+
+
 namespace config
 {
     /// Cross-platform reader config
@@ -26,7 +30,7 @@ namespace config
             extract_set(const toml::table& tbl, std::string_view key);
     public:
         /**
-         *  Default constructor searches for the configuration file at the following path: home_dir() / "scanner" / "config.toml"        
+         *  Default constructor searches for the configuration file at the following path: home_dir() / ".config" / "scanner" / "config.toml"        
          */
         ConfigReader();
 
