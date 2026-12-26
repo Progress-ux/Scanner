@@ -16,8 +16,11 @@ namespace engine
         std::error_code ec;
         const bool is_dir = std::filesystem::is_directory(out_path, ec);
 
-        if (ec)
-            throw std::runtime_error("Cannot check path '" + out_path.string() + "': " + ec.message());
+        if (ec && ec != std::errc::no_such_file_or_directory)
+            throw std::runtime_error(
+                "Failed to get output file status: " +
+                out_path.string() + ": " + ec.message()
+            );
 
         if (is_dir)
             throw std::runtime_error("The outgoing file cannot be a directory");
