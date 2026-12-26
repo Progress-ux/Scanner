@@ -8,5 +8,5 @@ target_include_directories(scanner_parser PUBLIC
 
 target_link_libraries(scanner_parser
     PUBLIC scanner_config
-    PRIVATE scanner_warnings
+    PRIVATE scanner_warnings argparse
 )
