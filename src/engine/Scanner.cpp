@@ -31,7 +31,7 @@ namespace engine
             if (!entry.is_regular_file())
                 continue;
 
-            if (entry.path() == output_path)
+            if (entry.path().filename() == output_path.filename())
                 continue;
 
             if (!cfg.whitelist_files.contains(entry.path().extension().string()))

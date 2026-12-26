@@ -14,7 +14,7 @@ namespace engine
         /**
          *  Recursively scans the directory, skipping directories from the blacklist and file extensions not included in the whitelist
          *
-         *  The "result.txt" file is skipped by default and does not enter the final array of paths
+         *  The output file is skipped by default and does not enter the final array of paths
          *
          *  @param path Directory path for scanning
          *
