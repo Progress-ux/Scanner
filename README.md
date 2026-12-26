@@ -43,7 +43,19 @@ scanner
 ```
 Сканирует указанную директорию
 ```bash
-scanner <path>
+scanner -p <path> | --path <path>
+```
+
+Сохраняет результат в указанный файл
+```bash
+scanner -o <file> | --output <file>
+```
+Поддерживается только файл с расширением `.txt`.
+
+## Пример
+
+```bash
+scanner -p /home/user/documents -o /home/user/documents/result.txt
 ```
 
 ## Примечания
