@@ -2,7 +2,7 @@
 
 #include "common/Error.hpp"
 
-namespace config
+namespace engine
 {
 enum class EngineErrorCode
 {
@@ -23,4 +23,4 @@ public:
 private:
     EngineErrorCode code_;
 };
-} // namespace config
+} // namespace engine
