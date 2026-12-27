@@ -62,7 +62,7 @@ namespace
         const auto home = get_home_dir();
 
         if (!home.empty())
-            return home / "scanner";
+            return home / ".config" / "scanner";
 #endif
 
         return {};
