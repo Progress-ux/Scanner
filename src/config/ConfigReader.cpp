@@ -1,5 +1,5 @@
-#include "ConfigReader.hpp"
-#include "ScanConfig.hpp"
+#include "config/ConfigReader.hpp"
+#include "config/ScanConfig.hpp"
 
 #include <cstdlib>
 #include <filesystem>

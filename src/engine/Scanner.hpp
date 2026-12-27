@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ScanConfig.hpp"
+#include "config/ScanConfig.hpp"
 
 #include <vector>
 #include <filesystem>

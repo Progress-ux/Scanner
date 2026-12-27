@@ -1,6 +1,6 @@
 #pragma once
 
-#include "AppConfig.hpp"
+#include "config/AppConfig.hpp"
 
 namespace cli
 {

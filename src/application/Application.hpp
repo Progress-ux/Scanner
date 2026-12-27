@@ -1,9 +1,9 @@
 #pragma once
 
-#include "AppConfig.hpp"
-#include "ConfigReader.hpp"
-#include "ResultWriter.hpp"
-#include "Scanner.hpp"
+#include "config/AppConfig.hpp"
+#include "config/ConfigReader.hpp"
+#include "engine/ResultWriter.hpp"
+#include "engine/Scanner.hpp"
 
 namespace application
 {

@@ -3,7 +3,7 @@ add_library(scanner_parser STATIC
 )
 
 target_include_directories(scanner_parser PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
 )
 
 target_link_libraries(scanner_parser

@@ -1,6 +1,6 @@
-#include "Parser.hpp"
+#include "cli/Parser.hpp"
 
-#include "AppConfig.hpp"
+#include "config/AppConfig.hpp"
 
 #include <filesystem>
 #include <stdexcept>

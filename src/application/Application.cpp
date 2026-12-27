@@ -1,6 +1,6 @@
-#include "Application.hpp"
+#include "application/Application.hpp"
 
-#include "Parser.hpp"
+#include "cli/Parser.hpp"
 
 #include <exception>
 #include <filesystem>

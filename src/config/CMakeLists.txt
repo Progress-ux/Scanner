@@ -3,7 +3,7 @@ add_library(scanner_config STATIC
 )
 
 target_include_directories(scanner_config PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
 )
 
 target_link_libraries(scanner_config

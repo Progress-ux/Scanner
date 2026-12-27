@@ -5,7 +5,7 @@
 
 #include <optional>
 
-#include "ScanConfig.hpp"
+#include "config/ScanConfig.hpp"
 
 #include <optional>
 #include <unordered_set>
