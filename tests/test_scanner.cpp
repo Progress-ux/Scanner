@@ -1,5 +1,5 @@
-#include "ScanConfig.hpp"
-#include "Scanner.hpp"
+#include "config/ScanConfig.hpp"
+#include "engine/Scanner.hpp"
 #include <catch2/catch_test_macros.hpp>
 
 #include <filesystem>
